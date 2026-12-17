@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>seven · reachability check</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+    background: radial-gradient(120% 120% at 50% 0%, #12232b 0%, #0b0d10 55%, #06080a 100%);
+    color: #e8eef0;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { width: 100%; max-width: 560px; }
+  .badge {
+    display: inline-block; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+    font-size: 12px; color: #22d3a6; border: 1px solid #1d4b41; background: #0e1c19;
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 28px;
+  }
+  h1 { font-size: clamp(28px, 7vw, 40px); line-height: 1.1; margin: 0 0 8px; font-weight: 700; letter-spacing: -.02em; }
+  .sub { color: #8ea3ab; margin: 0 0 32px; font-size: 15px; }
+  .card {
+    border: 1px solid #1b262b; background: #0e1417; border-radius: 16px; padding: 20px 22px; margin-bottom: 14px;
+  }
+  .row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding: 7px 0; }
+  .row + .row { border-top: 1px solid #162025; }
+  .k { color: #7d929b; font-size: 13px; }
+  .v { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; text-align: right; word-break: break-all; color: #d7e6ea; }
+  .clock {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: clamp(34px, 11vw, 54px); font-weight: 600; letter-spacing: .02em; color: #22d3a6;
+    text-align: center; padding: 10px 0 4px; font-variant-numeric: tabular-nums;
+  }
+  .clock small { display: block; font-size: 12px; letter-spacing: .16em; color: #6f858d; font-weight: 500; margin-top: 6px; text-transform: uppercase; }
+  .js { font-size: 12px; text-align: center; color: #b45309; }
+  .js.ok { color: #22d3a6; }
+  .note { color: #7d929b; font-size: 13px; line-height: 1.55; margin: 18px 2px 0; }
+  footer { margin-top: 26px; color: #4d5f66; font-size: 11px; font-family: ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <div class="badge">seven</div>
+  <h1>This page loaded.</h1>
+  <p class="sub">Reachability check for <span id="host">github.io</span></p>
+
+  <div class="card">
+    <div class="row"><span class="k">Host</span><span class="v">github.io</span></div>
+    <div class="row"><span class="k">Served from</span><span class="v" id="origin">—</span></div>
+    <div class="row"><span class="k">Requested URL</span><span class="v">https://moustafaxxx808-creator.github.io/seven-reach/</span></div>
+    <div class="row"><span class="k">Build</span><span class="v">github-1</span></div>
+  </div>
+
+  <div class="card">
+    <div class="clock"><span id="clock">--:--:--</span><small>Cairo time, live</small></div>
+    <div class="js" id="js">JavaScript has not run</div>
+  </div>
+
+  <p class="note">If you can see this on your phone with the VPN off, this host is reachable from your line. Open each link and note which ones load.</p>
+  <footer>build github-1 · rendered <span id="rendered">—</span></footer>
+</main>
+<script>
+  (function () {
+    var d = document.getElementById('js');
+    d.textContent = 'JavaScript running';
+    d.className = 'js ok';
+    document.getElementById('origin').textContent = location.origin;
+    document.getElementById('rendered').textContent = new Date().toISOString();
+    var fmt;
+    try {
+      fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    } catch (e) { fmt = null; }
+    function tick() {
+      var now = new Date();
+      document.getElementById('clock').textContent = fmt ? fmt.format(now) : now.toTimeString().slice(0, 8);
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+</script>
+</body>
+</html>
